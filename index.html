@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildRight Construction</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 70px;
+      background: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .logo span { color: #f5a623; }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #f5a623;
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: #f5a623; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── Hero / Background ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.75) 100%),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80')
+        center center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+      color: #fff;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,166,35,0.2);
+      border: 1px solid #f5a623;
+      color: #f5a623;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .hero h1 span { color: #f5a623; }
+    .hero p {
+      font-size: 1.15rem;
+      color: #ccc;
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: #f5a623;
+      color: #111;
+      padding: 0.85rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #e09510; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      padding: 0.85rem 2.2rem;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: #f5a623; color: #f5a623; }
+
+    /* ── Shared Section Styles ── */
+    section { padding: 90px 2rem; }
+    .section-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f5a623;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #777;
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.7;
+    }
+    .divider {
+      width: 50px;
+      height: 4px;
+      background: #f5a623;
+      margin: 0.5rem auto 1rem;
+      border-radius: 2px;
+    }
+
+    /* ── About ── */
+    #about { background: #fff; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .about-img {
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+    .about-img .years-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: #f5a623;
+      color: #111;
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .about-img .years-badge span { font-size: 2.5rem; display: block; }
+    .about-text h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+    .about-text p {
+      color: #555;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+    .about-features {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #444;
+      font-size: 0.95rem;
+    }
+    .about-features li::before {
+      content: '✔';
+      color: #f5a623;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #eee;
+    }
+    .stat .number {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #f5a623;
+      line-height: 1;
+    }
+    .stat .label {
+      font-size: 0.82rem;
+      color: #888;
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Gallery ── */
+    #gallery { background: #f7f7f7; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 6px;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:first-child img { height: 380px; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(245,166,35,0.0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(245,166,35,0.25); }
+    .gallery-overlay span {
+      color: #fff;
+      font-size: 2rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay span { opacity: 1; }
+
+    /* ── Contact ── */
+    #contact { background: #fff; }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .contact-info h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 0.97rem;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background: #fff8ec;
+      border: 1px solid #f5a623;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .info-item div strong {
+      display: block;
+      color: #1a1a1a;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+    .info-item div span { color: #666; font-size: 0.9rem; }
+
+    /* Contact Form */
+    .contact-form {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 2.5rem;
+      border: 1px solid #eee;
+    }
+    .contact-form h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: #444; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.2s;
+      color: #333;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #f5a623;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%;
+      background: #f5a623;
+      color: #111;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .form-submit:hover { background: #e09510; transform: translateY(-1px); }
+    #form-status {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      text-align: center;
+      min-height: 1.2rem;
+    }
+    #form-status.success { color: #28a745; }
+    #form-status.error { color: #dc3545; }
+
+    /* ── Footer ── */
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.9rem;
+    }
+    footer .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    footer .footer-logo span { color: #f5a623; }
+    footer p { margin-top: 0.5rem; }
+    footer a { color: #f5a623; text-decoration: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-row { flex-wrap: wrap; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav>
+    <div class="logo">Build<span>Right</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="hero-badge">Trusted Since 2001</div>
+    <h1>Building <span>Stronger</span><br>Foundations</h1>
+    <p>From residential homes to large-scale commercial developments, BuildRight delivers quality construction with precision, integrity, and craftsmanship.</p>
+    <div class="hero-btns">
+      <a href="#gallery" class="btn-primary">View Our Work</a>
+      <a href="#contact" class="btn-secondary">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">About Us</h2>
+    <div class="divider"></div>
+    <p class="section-sub">A legacy of excellence in construction, built on trust, quality, and a commitment to every client.</p>
+
+    <div class="about-grid">
+      <div class="about-img">
+        <img
+          src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80"
+          alt="Construction workers on site"
+        />
+        <div class="years-badge">
+          <span>25+</span>Years of Excellence
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h3>Your Trusted Construction Partner Since 2001</h3>
+        <p>BuildRight Construction was founded with a single vision — to deliver world-class construction services that stand the test of time. Over two decades, we have grown into one of the region's most respected construction firms.</p>
+        <p>We handle every project with the same dedication, whether it's a custom home, a commercial complex, or a large infrastructure development. Our team of certified engineers, architects, and skilled tradespeople ensures every build meets the highest standards.</p>
+        <ul class="about-features">
+          <li>Licensed & fully insured construction professionals</li>
+          <li>On-time delivery with transparent project tracking</li>
+          <li>Sustainable building practices & eco-friendly materials</li>
+          <li>End-to-end project management from design to handover</li>
+          <li>Post-construction support & warranty coverage</li>
+        </ul>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="number">850+</div>
+            <div class="label">Projects Completed</div>
+          </div>
+          <div class="stat">
+            <div class="number">25+</div>
+            <div class="label">Years Experience</div>
+          </div>
+          <div class="stat">
+            <div class="number">120+</div>
+            <div class="label">Expert Team</div>
+          </div>
+          <div class="stat">
+            <div class="number">98%</div>
+            <div class="label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery ── -->
+  <section id="gallery">
+    <p class="section-label">Our Portfolio</p>
+    <h2 class="section-title">Project Gallery</h2>
+    <div class="divider"></div>
+    <p class="section-sub">A showcase of our finest work — from residential builds to commercial landmarks.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1200&q=80" alt="Commercial Building" />
+        <div class="gallery-overlay"><span>🔍</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Residential Home" />
+        <div class="gallery-overlay"><span>🔍</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Construction Site" />
+        <div class="gallery-overlay"><span>🔍</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1590725140246-20acddc1ec6d?auto=format&fit=crop&w=600&q=80" alt="Interior Finishing" />
+        <div class="gallery-overlay"><span>🔍</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Bridge Construction" />
+        <div class="gallery-overlay"><span>🔍</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Modern Architecture" />
+        <div class="gallery-overlay"><span>🔍</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <p class="section-label">Reach Out</p>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Ready to start your project? Get in touch and we'll respond within one business day.</p>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Let's Build Something Great Together</h3>
+        <p>Whether you have a detailed plan or just an idea, our team is ready to help you bring your construction vision to life. Reach out through any of the channels below.</p>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Office Address</strong>
+            <span>45 Construction Ave, Industrial Park, Johannesburg, 2001</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span>+27 11 234 5678</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>info@buildright.co.za</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <strong>Working Hours</strong>
+            <span>Mon – Fri: 7:00 AM – 5:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Request a Free Quote</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+27 00 000 0000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Service Required</label>
+          <select id="service">
+            <option value="">-- Select a Service --</option>
+            <option value="residential">Residential Construction</option>
+            <option value="commercial">Commercial Construction</option>
+            <option value="renovation">Renovation & Remodeling</option>
+            <option value="infrastructure">Infrastructure & Civil Works</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea id="message" placeholder="Tell us about your project — location, size, timeline, budget..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Enquiry</button>
+        <div id="form-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-logo">Build<span>Right</span></div>
+    <p>Building excellence, one project at a time.</p>
+    <p style="margin-top:1rem;">&copy; 2026 BuildRight Construction. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + current ? '#f5a623' : '';
+      });
+    });
+
+    // Contact form — calls Java backend API
+    async function submitForm() {
+      const btn = document.querySelector('.form-submit');
+      const status = document.getElementById('form-status');
+
+      const payload = {
+        firstName: document.getElementById('fname').value.trim(),
+        lastName:  document.getElementById('lname').value.trim(),
+        email:     document.getElementById('email').value.trim(),
+        phone:     document.getElementById('phone').value.trim(),
+        service:   document.getElementById('service').value,
+        message:   document.getElementById('message').value.trim()
+      };
+
+      if (!payload.firstName || !payload.email) {
+        status.textContent = 'Please fill in your name and email.';
+        status.className = 'error';
+        return;
+      }
+
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      status.textContent = '';
+
+      try {
+        const res = await fetch('http://localhost:8080/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          status.textContent = '✅ Your enquiry has been sent! We will be in touch shortly.';
+          status.className = 'success';
+          btn.textContent = 'Sent!';
+          // Reset form after 3 seconds
+          setTimeout(() => {
+            ['fname','lname','email','phone','service','message'].forEach(id => {
+              const el = document.getElementById(id);
+              el.value = el.tagName === 'SELECT' ? '' : '';
+            });
+            btn.textContent = 'Send Enquiry';
+            btn.disabled = false;
+            status.textContent = '';
+          }, 3000);
+        } else {
+          throw new Error('Server error');
+        }
+      } catch (err) {
+        status.textContent = '❌ Failed to send. Please try again or call us directly.';
+        status.className = 'error';
+        btn.textContent = 'Send Enquiry';
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>

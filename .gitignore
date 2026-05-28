@@ -1,0 +1,12 @@
+# Compiled Java class files
+*.class
+
+# Maven wrapper leftovers
+.mvn/
+mvnw
+mvnw.cmd
+pom.xml
+
+# OS files
+.DS_Store
+Thumbs.db
